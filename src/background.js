@@ -5,10 +5,16 @@ chrome.action.onClicked.addListener(async (tab) => {
   if (!tab.id) return;
   activeTabId = tab.id;
 
-  // Inject highlighter
+  // Inject highlighter script only when extension is opened
   await chrome.scripting.executeScript({
     target: { tabId: tab.id },
     files: ["inject-highlighter.js"]
+  });
+
+  // Inject styles for the highlighter
+  await chrome.scripting.insertCSS({
+    target: { tabId: tab.id },
+    files: ["content.css"]
   });
 
   // Open popup window
@@ -31,7 +37,7 @@ chrome.windows.onRemoved.addListener((closedWindowId) => {
   }
 });
 
-// Relay messages from popup to content script
+// Relay alias requests
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === "GET_CUSTOM_PROPS" && activeTabId) {
     chrome.tabs.sendMessage(activeTabId, { type: "GET_CUSTOM_PROPS" });

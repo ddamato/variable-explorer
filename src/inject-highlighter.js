@@ -16,11 +16,11 @@ if (!window.__elementInspectorInjected) {
     highlightBox.style.height = `${rect.height}px`;
   }
 
-  document.addEventListener('mousemove', (e) => {
+  function onMouseMove(e) {
     if (enabled) updateHighlight(e.target);
-  });
+  }
 
-  document.addEventListener('click', (e) => {
+  function onClick(e) {
     if (!enabled) return;
     e.preventDefault();
     e.stopPropagation();
@@ -32,12 +32,18 @@ if (!window.__elementInspectorInjected) {
     }
 
     chrome.runtime.sendMessage({ type: "SHOW_COMPUTED_STYLE", style: styleObj });
-  }, true);
+  }
+
+  // Attach listeners
+  document.addEventListener('mousemove', onMouseMove);
+  document.addEventListener('click', onClick, true);
 
   chrome.runtime.onMessage.addListener((msg) => {
     if (msg.type === "CLOSE_EXTENSION") {
       enabled = false;
       highlightBox.remove();
+      document.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('click', onClick, true);
       window.__elementInspectorInjected = false;
     }
 
