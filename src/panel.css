@@ -1,0 +1,14 @@
+body {
+  font-family: sans-serif;
+  margin: 10px;
+}
+button {
+  display: block;
+  margin-bottom: 10px;
+}
+#output {
+  font-size: 12px;
+  max-height: 500px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}

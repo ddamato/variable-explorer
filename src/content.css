@@ -1,0 +1,6 @@
+.__highlight-box {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid red;
+  z-index: 999998;
+}
